@@ -1,0 +1,46 @@
+# History
+*coming soon*
+
+# Philosophy
+The API that Sequencescape is moving towards is intended to be fully [[RESTful|http://en.wikipedia.org/wiki/Representational_State_Transfer]]: not only is it CRUD based through the HTTP POST, GET, PUT and DELETE verbs, it also returns URLs in the JSON responses that client applications must used.  URLs are referenced through actions and these are standardised in the majority of cases, and documented where they differ.  For instance:
+
+* an HTTP GET of a *read* action URL will return the JSON for that resource
+* a *create* action means that an HTTP POST to the URL for that action will create something
+* an *update* action means an HTTP PUT to the URL will update the resource
+* *delete* implies an HTTP DELETE will delete the resource at the URL
+
+The documentation in this wiki will often refer to these actions and it is important that the reader understands that the URLs that may be presented here are not necessarily those that will appear in a production environment: **code to use the actions in the JSON, rather than generating URLs based on what you may read here**.
+
+There are only two exceptions to this rule:
+
+1. The root URL for the API is `/api/1/` and an HTTP GET will return a JSON body that tells the client application what it can do, through other actions.
+2. Any accessible resource is identifiable through a UUID.  If the resource has a UUID of `11111111-2222-3333-4444-555555555555` then the API guarantees that an HTTP GET of `/api/1/11111111-2222-3333-4444-555555555555` will respond the with the JSON for that resource.
+
+In other words: a client can discover everything that it is allowed access to, along with everything it can actually do, by knowing only the root URL.
+
+# Code
+The code for the API is built upon Rails Metal, specifically it is built upon a Sinatra application running inside Rails.  All of the code for the API can be found under [[app/api|https://github.com/sanger/sequencescape/tree/production/app/api]] and it is broken up as follows:
+
+* [[app/api/core|https://github.com/sanger/sequencescape/tree/production/app/api/core]] is the core of the API code.
+* [[app/api/io|https://github.com/sanger/sequencescape/tree/production/app/api/io]] contains classes for converting a model instance to and from JSON.
+* [[app/api/endpoints|https://github.com/sanger/sequencescape/tree/production/app/api/endpoints]] holds the code that deals with the client interactions.
+* [[app/api/model_extensions|https://github.com/sanger/sequencescape/tree/production/app/api/model_extensions]] is currently being used to contain modules that are included into models to support the API requirements.
+
+In general developers will only need to worry about `app/api/io` and `app/api/endpoints`.  The code in `api/api/model_extensions` will slowly disappear over time as much of the core of Sequencescape is refactored.
+
+## Generator
+To aid in rapid development a generator is included that can be used to create endpoints and I/O classes for models.  It can be executed thus:
+
+    ./script/generate api <model> [create] [update]
+
+If `create` is passed as an option then the ability to create resources of the specified model will be added; equally `update` will cause update code to be added to the endpoint.  Note that both of these assume that the model behaves in the standard manner: `create` assumes it responds to `create!`, `update` will use `update_attributes!`.
+
+The generator will automatically populate the I/O class with a mapping for attributes of the model, and the associations will be included in the generated endpoint code.  Developers are advised to review this generated code and remove any of it that is unnecessary.
+
+Developers are **strongly** advised not to provide create and update functionality unless it is absolutely necessary.  The API is designed to be extremely locked down and care should be taken in what destructive actions clients can do.
+
+## I/O
+*coming soon*
+
+## Endpoints
+*coming soon*
