@@ -1,1 +1,3 @@
-Welcome to the sequencescape wiki!
+Areas of interest:
+
+* [[Information on the API]]
