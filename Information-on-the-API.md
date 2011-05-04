@@ -40,6 +40,11 @@ The generator will automatically populate the I/O class with a mapping for attri
 
 Developers are **strongly advised** not to provide create and update functionality unless it is absolutely necessary.  The API is designed to be extremely locked down and care should be taken in what destructive actions clients can do.
 
+Also, please note that although you can generate API endpoints and I/O classes for any model there is a question of whether you should.  Try to look at the context something is happening in to see whether the API interface should be on a higher level model, rather than some of the low level ones.  In particular, the following are **specifically excluded** from being exposed in the API:
+
+* Join models, like [[AssetLink|https://github.com/sanger/sequencescape/blob/next_release/app/models/asset_link.rb]], as these are typically incidental and of absolutely no use to end-users.  The advice is to look as to whether they these models carry information and if that should be presented as part of the JSON directly.
+* [[Well|https://github.com/sanger/sequencescape/blob/next_release/app/models/well.rb]], which is really a location on a [[Plate|https://github.com/sanger/sequencescape/blob/next_release/app/models/well.rb]].  Reference to `well` in the JSON should be avoided wherever possible as this model is due to be hidden from the JSON altogether (yes, it does have an API endpoint at the moment but this is going to be removed!).
+
 ### I/O
 Classes under [[app/api/io|https://github.com/sanger/sequencescape/tree/production/app/api/io]] are responsible for marshaling a resource to and from JSON.  They are separate from the model implementation only because the relevant ActiveRecord models methods are in use for a legacy API provided by sequencescape.
 
