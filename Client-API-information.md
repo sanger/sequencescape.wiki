@@ -3,8 +3,8 @@ Developers building applications in the Ruby programming language are advised to
 
 The documentation on this page provides information on generally interacting with the API and the following pages go into more detail about interacting with specific areas of the API:
 
-* [[Registering samples]] discusses how samples, and their containers, are registered in the system through the sample manifests (this functionality is currently awaiting merging into the core code and can found on [[this branch|https://github.com/mattdenner/sequencescape/tree/sample_manifest_thinking]]).
-* [[Requesting laboratory works]] details how to make submissions of registered samples for sequencing by the various pipelines that are available in a production environment.
+* [[Registering samples|API/SampleManifest]] discusses how samples, and their containers, are registered in the system through the sample manifests (this functionality is currently awaiting merging into the core code and can found on [[this branch|https://github.com/mattdenner/sequencescape/tree/sample_manifest_thinking]]).
+* [[Requesting laboratory works|API/Submission]] details how to make submissions of registered samples for sequencing by the various pipelines that are available in a production environment.
 
 ## HTTP headers
 The following HTTP headers are required to be present in any request sent to the API:
