@@ -10,6 +10,15 @@ The API that Sequencescape is moving towards is intended to be fully [[RESTful|h
 * an *update* action means an HTTP PUT to the URL will update the resource
 * *delete* implies an HTTP DELETE will delete the resource at the URL
 
+There are a number of additional actions that have predefined behaviour and are only present on list results, that are paged by the API to improve performance.  They are:
+
+* *first* which is the URL for the first page in the results list
+* *previous* is the URL for the previous page in the results (if one exists)
+* *next* is the next page of results (if one exists)
+* *last* is obviously the last page of results
+
+All of these respond to the HTTP GET verb.
+
 The documentation in this wiki will often refer to these actions and it is important that the reader understands that the URLs that may be presented here are not necessarily those that will appear in a production environment: **code to use the actions in the JSON, rather than generating URLs based on what you may read here**.
 
 There are only two exceptions to this rule:
@@ -42,7 +51,7 @@ Developers are **strongly advised** not to provide create and update functionali
 
 Also, please note that although you can generate API endpoints and I/O classes for any model there is a question of whether you should.  Try to look at the context something is happening in to see whether the API interface should be on a higher level model, rather than some of the low level ones.  In particular, the following are **specifically excluded** from being exposed in the API:
 
-* Join models, like [[AssetLink|https://github.com/sanger/sequencescape/blob/next_release/app/models/asset_link.rb]], as these are typically incidental and of absolutely no use to end-users.  The advice is to look as to whether they these models carry information and if that should be presented as part of the JSON directly.
+* Join models, like [[AssetLink|https://github.com/sanger/sequencescape/blob/next_release/app/models/asset_link.rb]], as these are typically incidental and of absolutely no use to end-users.  The advice is to look as to whether these models carry information and if that should be presented as part of the JSON directly.
 * [[Well|https://github.com/sanger/sequencescape/blob/next_release/app/models/well.rb]], which is really a location on a [[Plate|https://github.com/sanger/sequencescape/blob/next_release/app/models/well.rb]].  Reference to `well` in the JSON should be avoided wherever possible as this model is due to be hidden from the JSON altogether (yes, it does have an API endpoint at the moment but this is going to be removed!).
 
 ### I/O
@@ -174,3 +183,34 @@ Providing update or create actions on an association is a matter of using `actio
     end
 
 ### JSON
+Although this is not really relevant to developing server side code on the API, the format of the JSON is fairly self explanatory.  The typical structure looks like this:
+
+    {
+      "root_element": {
+        "actions": {
+          "read": "http://...../",
+          "update": "http://...../"
+        },
+        "association": {
+          "actions": {
+            "read": "http://...../",
+            "update": "http://...../",
+            "create": "http://...../"
+          }
+        },
+        "inline_association": [
+          {
+            "actions": {
+              ... actions here ...
+            },
+            ... attributes here ...
+          },
+          ... more records here ...
+        ]
+        "attribute": "value"
+      }
+    }
+
+From this you can see that the actions that this documentation has been talking about are contained within an `actions` sections of the JSON.  Clients should only use the actions presented in the JSON for a resource and attempting to do something not specifically listed will result in an error.
+
+It is important to note that inline associations do not wrap their contained records in their root name.  It is assumed that the association name in the JSON gives enough information for the client to interpret what the records are, rather than repeating information and nesting the JSON structure one level further.
