@@ -51,8 +51,8 @@ Developers are **strongly advised** not to provide create and update functionali
 
 Also, please note that although you can generate API endpoints and I/O classes for any model there is a question of whether you should.  Try to look at the context something is happening in to see whether the API interface should be on a higher level model, rather than some of the low level ones.  In particular, the following are **specifically excluded** from being exposed in the API:
 
-* Join models, like [[AssetLink|https://github.com/sanger/sequencescape/blob/next_release/app/models/asset_link.rb]], as these are typically incidental and of absolutely no use to end-users.  The advice is to look as to whether these models carry information and if that should be presented as part of the JSON directly.
-* [[Well|https://github.com/sanger/sequencescape/blob/next_release/app/models/well.rb]], which is really a location on a [[Plate|https://github.com/sanger/sequencescape/blob/next_release/app/models/well.rb]].  Reference to `well` in the JSON should be avoided wherever possible as this model is due to be hidden from the JSON altogether (yes, it does have an API endpoint at the moment but this is going to be removed!).
+* Join models, like [[AssetLink|https://github.com/sanger/sequencescape/tree/production/app/models/asset_link.rb]], as these are typically incidental and of absolutely no use to end-users.  The advice is to look as to whether these models carry information and if that should be presented as part of the JSON directly.
+* [[Well|https://github.com/sanger/sequencescape/tree/production/app/models/well.rb]], which is really a location on a [[Plate|https://github.com/sanger/sequencescape/tree/production/app/models/well.rb]].  Reference to `well` in the JSON should be avoided wherever possible as this model is due to be hidden from the JSON altogether (yes, it does have an API endpoint at the moment but this is going to be removed!).
 
 ### I/O
 Classes under [[app/api/io|https://github.com/sanger/sequencescape/tree/production/app/api/io]] are responsible for marshaling a resource to and from JSON.  They are separate from the model implementation only because the relevant ActiveRecord models methods are in use for a legacy API provided by sequencescape.
@@ -74,7 +74,7 @@ The `operator` describes the mapping:
 
 Developers are **strongly advised** to use only the output operator (`=>`) as, in most cases, the resources will be read-only.
 
-The "proper formatting" for this is such that the `=` of all operators is aligned, that the `model_attribute` is right aligned, and the `json_attribute` is left aligned.  It makes it easier to scan the output and input fields which is more common that identifying what attributes are being used.  A good example of proper formatting can be found in [[app/api/io/request.rb|https://github.com/sanger/sequencescape/blob/next_release/app/api/io/request.rb]].
+The "proper formatting" for this is such that the `=` of all operators is aligned, that the `model_attribute` is right aligned, and the `json_attribute` is left aligned.  It makes it easier to scan the output and input fields which is more common that identifying what attributes are being used.  A good example of proper formatting can be found in [[app/api/io/request.rb|https://github.com/sanger/sequencescape/tree/production/app/api/io/request.rb]].
 
 It is rarely necessary, but sometimes imposed by the model, to map one JSON attribute to different model attributes on output and input.  This can be achieved with the following mappings:
 
