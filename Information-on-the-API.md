@@ -1,7 +1,8 @@
-# History
+# Information on the API
+##History
 *coming soon*
 
-# Philosophy
+## Philosophy
 The API that Sequencescape is moving towards is intended to be fully [[RESTful|http://en.wikipedia.org/wiki/Representational_State_Transfer]]: not only is it CRUD based through the HTTP POST, GET, PUT and DELETE verbs, it also returns URLs in the JSON responses that client applications must used.  URLs are referenced through actions and these are standardised in the majority of cases, and documented where they differ.  For instance:
 
 * an HTTP GET of a *read* action URL will return the JSON for that resource
@@ -18,7 +19,7 @@ There are only two exceptions to this rule:
 
 In other words: a client can discover everything that it is allowed access to, along with everything it can actually do, by knowing only the root URL.
 
-# Code
+## Code
 The code for the API is built upon Rails Metal, specifically it is built upon a Sinatra application running inside Rails.  All of the code for the API can be found under [[app/api|https://github.com/sanger/sequencescape/tree/production/app/api]] and it is broken up as follows:
 
 * [[app/api/core|https://github.com/sanger/sequencescape/tree/production/app/api/core]] is the core of the API code.
@@ -28,7 +29,7 @@ The code for the API is built upon Rails Metal, specifically it is built upon a 
 
 In general developers will only need to worry about `app/api/io` and `app/api/endpoints`.  The code in `api/api/model_extensions` will slowly disappear over time as much of the core of Sequencescape is refactored.
 
-## Generator
+### Generator
 To aid in rapid development a generator is included that can be used to create endpoints and I/O classes for models.  It can be executed thus:
 
     ./script/generate api <model> [create] [update]
@@ -39,8 +40,8 @@ The generator will automatically populate the I/O class with a mapping for attri
 
 Developers are **strongly** advised not to provide create and update functionality unless it is absolutely necessary.  The API is designed to be extremely locked down and care should be taken in what destructive actions clients can do.
 
-## I/O
+### I/O
 *coming soon*
 
-## Endpoints
+### Endpoints
 *coming soon*
