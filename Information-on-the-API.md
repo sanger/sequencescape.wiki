@@ -38,10 +38,62 @@ If `create` is passed as an option then the ability to create resources of the s
 
 The generator will automatically populate the I/O class with a mapping for attributes of the model, and the associations will be included in the generated endpoint code.  Developers are advised to review this generated code and remove any of it that is unnecessary.
 
-Developers are **strongly** advised not to provide create and update functionality unless it is absolutely necessary.  The API is designed to be extremely locked down and care should be taken in what destructive actions clients can do.
+Developers are **strongly advised** not to provide create and update functionality unless it is absolutely necessary.  The API is designed to be extremely locked down and care should be taken in what destructive actions clients can do.
 
 ### I/O
-*coming soon*
+Classes under [[app/api/io|https://github.com/sanger/sequencescape/tree/production/app/api/io]] are responsible for marshaling a resource to and from JSON.  They are separate from the model implementation only because the relevant ActiveRecord models methods are in use for a legacy API provided by sequencescape.
+
+There are two "sections" to an I/O class:
+
+* A number of setup method calls that define what model is being dealt with and how to load it appropriately for marshaling
+* A description of the model to JSON attribute mappings
+
+Probably the most unfamiliar looking bit of this is the mapping of attributes through the `define_attribute_and_json_mapping` method call.  If properly formatted a typical line in this text block looks like this:
+
+    model_attribute operator json_attribute
+
+The `operator` describes the mapping:
+
+* `=>` means that the specified model attribute is output as the corresponding JSON attribute
+* `<=` means the model attribute is input from the JSON attribute
+* `<=>` means that the model attribute can be output to, and input from, the JSON attribute
+
+Developers are **strongly advised** to use only the output operator (`=>`) as, in most cases, the resources will be read-only.
+
+The "proper formatting" for this is such that the `=` of all operators is aligned, that the `model_attribute` is right aligned, and the `json_attribute` is left aligned.  It makes it easier to scan the output and input fields which is more common that identifying what attributes are being used.  A good example of proper formatting can be found in [[app/api/io/request.rb|https://github.com/sanger/sequencescape/blob/next_release/app/api/io/request.rb]].
+
+It is rarely necessary, but sometimes imposed by the model, to map one JSON attribute to different model attributes on output and input.  This can be achieved with the following mappings:
+
+    output_model_attribute  => json_attribute
+     input_model_attribute <=  json_attribute
+
+In effect the JSON attribute `json_attribute` will be generated from the contents of `output_model_attribute` and will be used to assign values to `input_model_attribute`.
+
+Both the `model_attribute` and `json_attribute` can be "dotted"; in other words a mapping of `some_association.field => container.key` means that the JSON would look like this:
+
+    {
+      "container": {
+        "key": ...value from some_association.field call on the resource ...
+      }
+    }
+
+Output of associations is typically handled by the endpoint for a model.  
+
+Associations of a model that can be updated from the JSON must be specified in the I/O attribute mappings as the core of the API assumes all resources are read-only.  However, output associations are handled by the endpoint for the model unless they are to be inlined within the JSON, in which case specify them as output attributes.  As an example, if you had a model defined like this:
+
+    class MyModel < ActiveRecord::Base
+      has_many :others
+      has_many :of_them_too
+    end
+
+And the following I/O mapping:
+
+         others <=  json.others
+    of_them_too  => json.of_them_too
+
+Then the JSON attribute `json.others` is assumed to be an array of UUIDs that are mapped to models that exist and are assigned to the `others` association.  However, the `others` association may not be present in the JSON as that is defined by the endpoint.
+
+The `of_them_too` association is output as inlined records in the JSON element `json.of_them_too` and cannot be updated.
 
 ### Endpoints
 *coming soon*
