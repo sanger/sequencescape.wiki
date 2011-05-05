@@ -106,4 +106,37 @@ For a plate manifest a sample is to be placed in a particular well on a particul
 Here the container is the well at position A01 on the plate identified by the barcode.
 
 ## Updating a sample manifest
-*coming soon*
+To update the sample information the client application must make an HTTP PUT request, with the appropriate JSON body, to the `update` action for the sample manifest.  The body of the request should be something like this:
+
+    {
+      "sample_manifest": {
+        "samples": [
+          {
+            "uuid": "11111111-2222-3333-4444-000000000001",
+            "name": "flurby_wurby_sample",
+            "concentration": 10,
+            "volume": 100
+          }
+        ]
+      }
+    }
+
+It should be apparent that the `samples` element in this JSON is an array of [[individual sample JSON elements|API - Sample]], each one representing the updates that should be performed upon the sample, identified through the UUID.  Here, for example, the `name`, `concentration` and `volume` are all being updated for the sample identified by the UUID `11111111-2222-3333-4444-000000000001`.
+
+When updating sample information in this manner the `concentration` and `volume` fields are **required**; failure to provide them, for any individual sample being updated, will result in the entire manifest being failed and no samples being updated.
+
+It is not necessary to provide all of the samples in a manifest on any update: only those referenced will be updated.  Whilst this means that client applications can make many updates it does lead to a problem when samples have already been updated.  For example, consider that Alice creates the manifest and then performs and update of the information for all samples; later Bob wants to update the same manifest: should he be allowed to?  In these cases, if Bob wants to override the information provided by Alice, his JSON body should contain the `override_previous_manifest` attribute thus:
+
+    {
+      "sample_manifest": {
+        "override_previous_manifest": true,
+        "samples": [
+          {
+            "uuid": "11111111-2222-3333-4444-000000000001",
+            "name": "Bob says this name was wrong",
+            "concentration": 10,
+            "volume": 100
+          }
+        ]
+      }
+    }
