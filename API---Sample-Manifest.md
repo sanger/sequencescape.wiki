@@ -123,7 +123,7 @@ To update the sample information the client application must make an HTTP PUT re
 
 It should be apparent that the `samples` element in this JSON is an array of [[individual sample JSON elements|API - Sample]], each one representing the updates that should be performed upon the sample, identified through the UUID.  Here, for example, the `name`, `concentration` and `volume` are all being updated for the sample identified by the UUID `11111111-2222-3333-4444-000000000001`.
 
-When updating sample information in this manner the `concentration` and `volume` fields are **required**; failure to provide them, for any individual sample being updated, will result in the entire manifest being failed and no samples being updated.
+When updating sample information in this manner the `concentration` and `volume` fields are **required**; failure to provide them, for any individual sample being updated, will result in the entire manifest being failed and no samples being updated.  `concentration` is in nano grams and `volume` is in micro litres.
 
 It is not necessary to provide all of the samples in a manifest on any update: only those referenced will be updated.  Whilst this means that client applications can make many updates it does lead to a problem when samples have already been updated.  For example, consider that Alice creates the manifest and then performs and update of the information for all samples; later Bob wants to update the same manifest: should he be allowed to?  In these cases, if Bob wants to override the information provided by Alice, his JSON body should contain the `override_previous_manifest` attribute thus:
 
