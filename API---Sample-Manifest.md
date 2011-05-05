@@ -90,7 +90,7 @@ It should be obvious that the `study` and `supplier` relations link to the study
 
 The `samples` element is a list of records that identify the container in which a particular sample exists, and the information for the sample itself.  The contents of each `sample` element conforms to the JSON used by the [[sample part of the API|API - Sample]] regardless of whether the manifest is for tubes or plates.
 
-The variations between the two types of manifest come in the `container` element.  In the case of a tubes manifest the elements will look like this:
+The variations between the two types of manifest come in the contents of the `container` element.  In the case of a tubes manifest the elements will look like this:
 
     "container": {
       "barcode": "NT9999J"
