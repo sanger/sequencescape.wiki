@@ -88,7 +88,7 @@ The response from either will contain the JSON for the manifest, first let's exa
 
 It should be obvious that the `study` and `supplier` relations link to the study and supplier that were used to create the manifest.  And it should also be apparent that the top-level `actions` element contains the `read` and `update` actions for the sample manifest itself.
 
-The `samples` element is a list of records that identify the container in which a particular sample exists, and the information for the sample itself.  The contents of each `sample` element conforms to the JSON used by the [[sample part of the API|API/Sample]] regardless of whether the manifest is for tubes or plates.
+The `samples` element is a list of records that identify the container in which a particular sample exists, and the information for the sample itself.  The contents of each `sample` element conforms to the JSON used by the [[sample part of the API|API - Sample]] regardless of whether the manifest is for tubes or plates.
 
 The variations between the two types of manifest come in the `container` element.  In the case of a tubes manifest the elements will look like this:
 
