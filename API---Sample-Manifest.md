@@ -1,4 +1,3 @@
-
 # API - Sample manifest
 **This part of the API is currently being finalised so details may change from what is presented here.  In particular, the information relating to the `container` element may vary slightly but the element itself will not be removed.**
 
@@ -82,7 +81,7 @@ The response from either will contain the JSON for the manifest, first let's exa
             "container": { ... container specific information here ... },
             "sample": { ... sample information here ... }
           },
-          ... 10 records in total here ...
+          ... 5 records in total here (including the one above) ...
         ]
       }
     }
