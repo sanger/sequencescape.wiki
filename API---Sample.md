@@ -99,7 +99,7 @@ The following is an example of the JSON returned for a sample, with the fields b
       }
     }
 
-All of the fields present within the `sample` element can be assumed to be read-write except for those marked below as read-only.  To create or update samples please read the [[sample manifest section|API - SampleManifest]] of this documentation.
+All of the fields present within the `sample` element can be assumed to be read-write except for those marked below as read-only.  To create or update samples please read the [[sample manifest section|API - Sample Manifest]] of this documentation.
 
 ## `sanger` section
 * `sanger.name` (read-only)
