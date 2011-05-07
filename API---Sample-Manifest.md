@@ -1,3 +1,4 @@
+
 # API - Sample manifest
 **This part of the API is currently being finalised so details may change from what is presented here.  In particular, the information relating to the `container` element may vary slightly but the element itself will not be removed.**
 
@@ -113,15 +114,19 @@ To update the sample information the client application must make an HTTP PUT re
         "samples": [
           {
             "uuid": "11111111-2222-3333-4444-000000000001",
-            "name": "flurby_wurby_sample",
-            "concentration": 10,
-            "volume": 100
+            "supplier": {
+              "sample_name": "flurby_wurby_sample",
+              "measurements": {
+                "concentration": 10,
+                "volume": 100
+              }
+            }
           }
         ]
       }
     }
 
-It should be apparent that the `samples` element in this JSON is an array of [[individual sample JSON elements|API - Sample]], each one representing the updates that should be performed upon the sample, identified through the UUID.  Here, for example, the `name`, `concentration` and `volume` are all being updated for the sample identified by the UUID `11111111-2222-3333-4444-000000000001`.
+It should be apparent that the `samples` element in this JSON is an array of [[individual sample JSON elements|API - Sample]], each one representing the updates that should be performed upon the sample, identified through the UUID.  Here, for example, the `sample_name`, `concentration` and `volume` are all being updated for the sample identified by the UUID `11111111-2222-3333-4444-000000000001`.
 
 When updating sample information in this manner the `concentration` and `volume` fields are **required**; failure to provide them, for any individual sample being updated, will result in the entire manifest being failed and no samples being updated.  `concentration` is in nano grams and `volume` is in micro litres.
 
@@ -133,9 +138,13 @@ It is not necessary to provide all of the samples in a manifest on any update: o
         "samples": [
           {
             "uuid": "11111111-2222-3333-4444-000000000001",
-            "name": "Bob says this name was wrong",
-            "concentration": 10,
-            "volume": 100
+            "supplier": {
+              "sample_name": "Bob says this name was wrong",
+              "measurements": {
+                "concentration": 10,
+                "volume": 100
+              }
+            }
           }
         ]
       }
