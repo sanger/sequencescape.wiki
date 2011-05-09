@@ -102,12 +102,16 @@ The following is an example of the JSON returned for a sample, with the fields b
 All of the fields present within the `sample` element can be assumed to be read-write except for those marked below as read-only.  To create or update samples please read the [[sample manifest section|API - Sample Manifest]] of this documentation.
 
 ## `sanger` section
+This section holds the information relevant to the institute.
+
 * `sanger.name` (read-only)
 * `sanger.sample_id` (read-only)
 * `sanger.resubmitted`
 * `sanger.description`
 
 ## `supplier` section
+Holds the information that the supplier is providing.
+
 * `supplier.sample_name`
 * `supplier.storage_conditions`
 * `supplier.collection.date`
@@ -115,14 +119,14 @@ All of the fields present within the `sample` element can be assumed to be read-
 * `supplier.extraction.method`
 * `supplier.purification.purified`
 * `supplier.purification.method`
-* `supplier.measurements.volume`
-* `supplier.measurements.concentration`
-* `supplier.measurements.gc_content`
-* `supplier.measurements.gender`
+* `supplier.measurements.volume` numeric value in micro litres
+* `supplier.measurements.concentration` numeric value in nanograms
+* `supplier.measurements.gc_content` one of `Neutral`, `High AT`, or `High GC`
+* `supplier.measurements.gender` one of `Male`, `Female`, `Mixed`, `Hermaphrodite`, `Unknown`, or `Not Applicable`
 * `supplier.measurements.concentration_determined_by`
 
 ## `source` section
-* `source.dna_source`
+* `source.dna_source` one of `Genomic`, `Whole Genome Amplified`, `Blood`, `Cell Line`, `Saliva`, or `Brain`
 * `source.cohort`
 * `source.country`
 * `source.region`
@@ -145,9 +149,11 @@ All of the fields present within the `sample` element can be assumed to be read-
 * `reference.genome`
 
 ## `data_release` section
+Fields in this section control the data release of the sample information.  Not all of them need to be provided, especially if you are only interested in the `metagenomics` or `managed` data release.
+
 * `data_release.accession_number`
 * `data_release.sample_type`
-* `data_release.visibility` (read-only)
+* `data_release.visibility` one of `Hold`, `Public`, or `Protect` (read-only)
 * `data_release.public_name`
 * `data_release.description`
 * `data_release.metagenomics.genotype`
