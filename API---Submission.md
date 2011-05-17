@@ -111,7 +111,32 @@ The important section is the `actions` which detail the URLs that should be used
 **NOTE:** There is information missing from the `request_types` element that is quite critical, and this is being addressed.  Without knowing what options are available it is hard for clients to know what to provide to complete the submission.  These will be exposed in a future release of the API.
 
 ## Updating a submission
-*coming soon*
+Once the submission has been created, and until it has been submitted, it can be updated to modify the sample containers that will be used and the work request options.  As usual, an HTTP POST request to the `update` action for a specific submission, with the correct JSON, can be used to perform the updates.
+
+First there are two mechanisms for specifying the sample containers that will be used:
+
+1. Assign their UUIDs in an array to the `assets` element.
+1. Use a pre-created group of sample containers (called an *asset group*)
+
+The latter can be done by setting the `asset_group_name` element to the name of the asset group to use; setting `assets` in this case will be considered an error.  If the name specified does not exist, and sample containers are specified through the `assets` element, the group will be created with the specified name and will contain the sample containers set.  If the `asset_group_name` is unspecified then assigning `assets` is required and the asset group name will be assigned automatically.
+
+So, an example of assigning assets would be:
+
+    PUT /api/1/11111111-2222-3333-4444-555555555555 HTTP/1.1
+    Accept: application/json
+    Content-Type: application/json
+    Cookie: WTSISignOn=authentication-token
+
+    {
+      "submission": {
+        "assets": [ "99999999-1111-2222-3333-444444444444" ],
+        "asset_group_name": "A more meaningful asset group name"
+      }
+    }
+
+The JSON response will contain details of the sample container referenced by UUID `99999999-1111-2222-3333-444444444444`, rather than just the UUID itself.
+
+It should be noted that to add more sample containers you need to specify *all* of the UUIDs again.  Although this may be a disadvantage if all you are doing is adding, it does mean that to remove any you simply do not need to specify their UUIDs on an update.
 
 ## Submitting the submission
 *coming soon*
