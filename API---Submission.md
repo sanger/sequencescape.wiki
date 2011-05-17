@@ -138,5 +138,42 @@ The JSON response will contain details of the sample container referenced by UUI
 
 It should be noted that to add more sample containers you need to specify *all* of the UUIDs again.  Although this may be a disadvantage if all you are doing is adding, it does mean that to remove any you simply do not need to specify their UUIDs on an update.
 
+Each work request type returned in the `request_type` element of the JSON has a particular set of options that can be changed.  To do this the client can make an HTTP PUT request with the appropriate values set in the `request_options` JSON.  The following are a list of all request options (in dotted notation) that can be set, along with their legal values.
+
+### Sequencing options
+* `read_length` varies for HiSeq (legal values: 37, 54, 76, 108) and non-HiSeq (legal values: 50, 75, 100) sequencing requests
+* `fragment_size_required.from` and `fragment_size_required.to`
+
+### Library creation options
+* `library_type` can be one of "No PCR", "High complexity and double size selected", "Illumina cDNA protocol", "Agilent Pulldown", "Custom", "High complexity", "ChiP-seq", "NlaIII gene expression", "Standard", "Long range", "Small RNA", "Double size selected", "DpnII gene expression", "qPCR only"
+
+### PacBio
+* `insert_size` can be one of 200, 250, 500, 1000, 2000, 4000, 6000, 8000, 10000
+* `sequencing_type` can be one of "Standard","Strobe","Circular"
+
+It is safe to assume that, if the work request type is present in the submission JSON, then the associated options are required.
+
+**NOTE:** In a future release of the API the information about what request options are applicable for the submission, will be available in the submission JSON itself.
+
+So, to set the required options for the example submission the client would make the following HTTP PUT request:
+
+    PUT /api/1/11111111-2222-3333-4444-555555555555 HTTP/1.1
+    Accept: application/json
+    Content-Type: application/json
+    Cookie: WTSISignOn=authentication-token
+
+    {
+      "submission": {
+        "request_options": {
+          "read_length": 76,
+          "library_type": "No PCR",
+          "fragment_size_required": {
+            "from": 100,
+            "to": 200
+          }
+        }
+      }
+    }
+
 ## Submitting the submission
 *coming soon*
