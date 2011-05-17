@@ -175,5 +175,18 @@ So, to set the required options for the example submission the client would make
       }
     }
 
+Note that, although these have been discussed as separate updates, they could be combined into a single HTTP PUT, or they could be specified at the point of submission creation.
+
 ## Submitting the submission
-*coming soon*
+Once all of the information for a submission has been set it is only a matter of performing an HTTP POST request to the `submit` action to finalise the submission and get the work started.  For example, to submit the submission documented here would require the following client request:
+
+    POST /api/1/11111111-2222-3333-4444-555555555555/submit HTTP/1.1
+    Accept: application/json
+    Content-Type: application/json
+    Cookie: WTSISignOn=authentication-token
+   
+    { "submission": { } }
+
+The response will be `200 OK` if this was successful, otherwise an error will be returned in the body of the response.
+
+Once a submission has been successfully submitted it cannot be modified, any attempt to do so will cause an error response from the API.  At the same time, the work requests that are required for the submission will be generated and can be accessed through the `requests` element of the JSON for the submission.
