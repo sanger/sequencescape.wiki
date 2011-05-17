@@ -32,8 +32,6 @@ And the following is a minimal HTTP POST request:
     
     {}
 
-(please note that the apparent indentation of the first line of these HTTP requests is down to the formatting of the wiki and everything should be assumed to be left-aligned)
-
 ## HTTP response codes
 The following HTTP response codes are returned by the API:
 
