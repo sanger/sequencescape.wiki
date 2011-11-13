@@ -1,3 +1,5 @@
+**NOTE:** This page details the next version of this API that will arrive in 5.01.0 or 5.02.0 and allows for higher degrees of sample pooling.
+
 # Submitting samples for laboratory work
 Once samples, and their associated containers, have been registered with Sequencescape, either through the UI or via the [[sample manifest API|API - Sample manifest]] the next stage is to request laboratory work on them.  To do so you create an *order* from an *order template*, the latter defining the flow of work to be done on the samples attached to the former.  Once you have a number of orders you can put them into a *submission*, which generates the requested work structure and defines them as a pool.
 
