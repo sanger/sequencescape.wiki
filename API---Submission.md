@@ -1,23 +1,24 @@
 # Submitting samples for laboratory work
-Once samples, and their associated containers, have been registered with Sequencescape, either through the UI or via the [[sample manifest API|API - Sample manifest]] the next stage is to request laboratory work on them.  To do so you create a *submission* from a *submission template*, the latter defining the flow of work to be done on the samples attached to the former.
+Once samples, and their associated containers, have been registered with Sequencescape, either through the UI or via the [[sample manifest API|API - Sample manifest]] the next stage is to request laboratory work on them.  To do so you create an *order* from an *order template*, the latter defining the flow of work to be done on the samples attached to the former.  Once you have a number of orders you can put them into a *submission*, which generates the requested work structure and defines them as a pool.
 
-The component parts of a submission are:
+The component parts of an order are:
 
 - A project
 - A study
 - A list of sample containers, or a pre-registered group of containers
 - A number of options that change the behaviour of the laboratory work
 
-The process of creating a submission is a multi-step process:
+Creating an order and building a submission is a multi-step process:
 
-1. Create a submission from a template by providing at least the project and study to be used
-1. Update the information for a submission to provide all of the information required for the laboratory
-1. Submit the submission for work to be performed
+1. Create an order from a template by providing at least the project and study to be used
+1. Update the information for the order to provide all of the information required for the laboratory
+1. Create a submission with the orders you have built
+1. Submit the submission for the work to be done
 
-It is possible to reduce this to two steps by providing all of the necessary information at the point of creation, leaving only the need to submission the completed submission.  This flow allows submissions to be updated as their samples become available, even if this covers several days.
+It is possible to reduce the first two steps by providing all of the necessary information at the point of creation.  The flow above allows orders to be updated as their samples become available, even if this covers several days, before finally adding them to a submission.  Note that once an order is part of a submission it cannot be modified.
 
-## Creating a submission
-Because submissions are such a core part of Sequencescape, and more importantly the processes followed by the laboratories, API clients create them from templates, which pre-define the workflow the samples will follow.  So create a submission a client must have the UUID of the template they wish to use and, for this example, we'll assume that to be `00000000-1111-2222-3333-444444444444`.
+## Creating an order
+Because orders are such a core part of Sequencescape, and more importantly the processes followed by the laboratories, API clients create them from templates, which pre-define the workflow the samples will follow.  So create an order a client must have the UUID of the template they wish to use and, for this example, we'll assume that to be `00000000-1111-2222-3333-444444444444`.
 
 Reading the template URL will return JSON that will contain a `create` action:
 
@@ -25,13 +26,13 @@ Reading the template URL will return JSON that will contain a `create` action:
     Content-Type: application/json
     
     {
-      "submission_template": {
+      "order_template": {
         "actions": {
           "read": "http://www.example.com/api/1/00000000-1111-2222-3333-444444444444"
         },
-        "submissions": {
+        "orderss": {
           "actions": {
-            "create": "http://www.example.com/api/1/00000000-1111-2222-3333-444444444444/submissions"
+            "create": "http://www.example.com/api/1/00000000-1111-2222-3333-444444444444/orders"
           }
         },
 
@@ -40,15 +41,15 @@ Reading the template URL will return JSON that will contain a `create` action:
       }
     }
 
-It should be apparent that an HTTP POST to the `create` action under the `submissions` element will create a submission.  The client **must** provide both a project and study UUID in order for a submission to be validly created: financial charges are levied against the project, and the study is used for reporting results.  So, a valid submission can be created with the following HTTP POST request:
+It should be apparent that an HTTP POST to the `create` action under the `orders` element will create an order.  The client **must** provide both a project and study UUID in order for an order to be validly created: financial charges are levied against the project, and the study is used for reporting results.  So, a valid order can be created with the following HTTP POST request:
 
-    POST /api/1/00000000-1111-2222-3333-444444444444/submissions HTTP/1.1
+    POST /api/1/00000000-1111-2222-3333-444444444444/orders HTTP/1.1
     Accept: application/json
     Content-Type: application/json
     Cookie: WTSISignOn=authentication-token
 
     {
-      "submission": {
+      "order": {
         "project": "22222222-3333-4444-5555-000000000001",
         "study": "22222222-3333-4444-5555-000000000000"
       }
@@ -60,11 +61,10 @@ And the response will be of the form:
     Content-Type: application/json
 
     {
-      "submission": {
+      "order": {
         "actions": {
           "read": "http://www.example.com/api/1/11111111-2222-3333-4444-555555555555",
-          "update": "http://www.example.com/api/1/11111111-2222-3333-4444-555555555555",
-          "submit": "http://www.example.com/api/1/11111111-2222-3333-4444-555555555555/submit"
+          "update": "http://www.example.com/api/1/11111111-2222-3333-4444-555555555555"
         },
         "study": {
           "actions": {
@@ -88,12 +88,7 @@ And the response will be of the form:
             "uuid": "99999999-1111-2222-3333-000000000001",
             "name": "Paired end sequencing"
           }
-        ],
-        "requests": {
-          "actions": {
-            "read": "http://www.example.com/api/1/11111111-2222-3333-4444-555555555555/requests"
-          }
-        }
+        ]
       }
     }
 
@@ -104,14 +99,10 @@ The sections of this should be fairly self-explanatory:
 - `request_types` contains the work request types that will be performed, in order
 - `assets` is an array of the sample containers that will be used in the submission
 
-For the moment we can ignore the `requests` element, which will eventually list of the individual work request instances and can be used to track the progress of the sample containers through the laboratories.
+**NOTE:** There is information missing from the `request_types` element that is quite critical, and this is being addressed.  Without knowing what options are available it is hard for clients to know what to provide to complete the order.  These will be exposed in a future release of the API.
 
-The important section is the `actions` which detail the URLs that should be used to read, update and submit the submission.  An HTTP POST to the `submit` action will cause the submission to be completed, as detailed in the final section of this document.
-
-**NOTE:** There is information missing from the `request_types` element that is quite critical, and this is being addressed.  Without knowing what options are available it is hard for clients to know what to provide to complete the submission.  These will be exposed in a future release of the API.
-
-## Updating a submission
-Once the submission has been created, and until it has been submitted, it can be updated to modify the sample containers that will be used and the work request options.  As usual, an HTTP POST request to the `update` action for a specific submission, with the correct JSON, can be used to perform the updates.
+## Updating an order
+Once the order has been created, and until it has been added to a submission, it can be updated to modify the sample containers that will be used and the work request options.  As usual, an HTTP POST request to the `update` action for a specific order, with the correct JSON, can be used to perform the updates.
 
 First there are two mechanisms for specifying the sample containers that will be used:
 
@@ -128,7 +119,7 @@ So, an example of assigning assets would be:
     Cookie: WTSISignOn=authentication-token
 
     {
-      "submission": {
+      "order": {
         "assets": [ "99999999-1111-2222-3333-444444444444" ],
         "asset_group_name": "A more meaningful asset group name"
       }
@@ -151,11 +142,11 @@ Each work request type returned in the `request_type` element of the JSON has a 
 * `insert_size` can be one of 200, 250, 500, 1000, 2000, 4000, 6000, 8000, 10000
 * `sequencing_type` can be one of "Standard","Strobe","Circular"
 
-It is safe to assume that, if the work request type is present in the submission JSON, then the associated options are required.
+It is safe to assume that, if the work request type is present in the order JSON, then the associated options are required.
 
-**NOTE:** In a future release of the API the information about what request options are applicable for the submission, will be available in the submission JSON itself.
+**NOTE:** In a future release of the API the information about what request options are applicable for the order, will be available in the order JSON itself.
 
-So, to set the required options for the example submission the client would make the following HTTP PUT request:
+So, to set the required options for the example order the client would make the following HTTP PUT request:
 
     PUT /api/1/11111111-2222-3333-4444-555555555555 HTTP/1.1
     Accept: application/json
@@ -163,7 +154,7 @@ So, to set the required options for the example submission the client would make
     Cookie: WTSISignOn=authentication-token
 
     {
-      "submission": {
+      "order": {
         "request_options": {
           "read_length": 76,
           "library_type": "No PCR",
@@ -175,12 +166,60 @@ So, to set the required options for the example submission the client would make
       }
     }
 
-Note that, although these have been discussed as separate updates, they could be combined into a single HTTP PUT, or they could be specified at the point of submission creation.
+Note that, although these have been discussed as separate updates, they could be combined into a single HTTP PUT, or they could be specified at the point of order creation.
+
+## Creating the submission
+Once you have one or more orders you can place them in a submission, which is responsible for generating the appropriate requests for work in the laboratories and for defining how the samples will be pooled.  In the case of the latter, you can imagine that an order allows you to define a pool for your samples, and that a submission allows for higher pooling.
+
+**NOTE:** At the moment creating a submission from many orders requires all of the orders to be for identical work.  That is, although the study, project and assets can vary between them, **all other details must be the same**.
+
+To place our order into a new submission we simply have to perform the following HTTP POST:
+
+    PUT /api/1/submissions HTTP/1.1
+    Accept: application/json
+    Content-Type: application/json
+    Cookie: WTSISignOn=authentication-token
+
+    {
+      "submissions": {
+        "orders": [
+          "11111111-2222-3333-4444-555555555555"
+        ]
+    }
+
+The response will look something like this:
+
+    HTTP/1.1 201 Created
+    Content-Type: application/json
+
+    {
+      "submission": {
+        "actions": {
+          "read": "http://www.example.com/api/1/11111111-2222-3333-4444-666666666666",
+          "update": "http://www.example.com/api/1/11111111-2222-3333-4444-666666666666",
+          "submit": "http://www.example.com/api/1/11111111-2222-3333-4444-666666666666/submit"
+        },
+        "orders": [
+          {
+            "actions": {
+              "read": "http://www.example.com/api/1/11111111-2222-3333-4444-555555555555"
+            }
+          }
+        ],
+        "requests": []
+      }
+    }
+
+For the moment we can ignore the `requests` element, which will eventually list of the individual work request instances and can be used to track the progress of the sample containers through the laboratories.
+
+The important section is the `actions` which detail the URLs that should be used to read, update and submit the submission.  An HTTP POST to the `submit` action will cause the submission to be completed, as detailed in the final section of this document.
+
+Until the submission is submitted clients can update the list of orders contained within the submission.  However, be aware that you will need to maintain the entire list; that is, if you want to add an order you must specify all the UUIDs of the orders, including those that already list in the submission.
 
 ## Submitting the submission
 Once all of the information for a submission has been set it is only a matter of performing an HTTP POST request to the `submit` action to finalise the submission and get the work started.  For example, to submit the submission documented here would require the following client request:
 
-    POST /api/1/11111111-2222-3333-4444-555555555555/submit HTTP/1.1
+    POST /api/1/11111111-2222-3333-4444-666666666666/submit HTTP/1.1
     Accept: application/json
     Content-Type: application/json
     Cookie: WTSISignOn=authentication-token
