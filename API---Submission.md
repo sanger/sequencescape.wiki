@@ -134,7 +134,7 @@ It should be noted that to add more sample containers you need to specify *all* 
 Each work request type returned in the `request_type` element of the JSON has a particular set of options that can be changed.  To do this the client can make an HTTP PUT request with the appropriate values set in the `request_options` JSON.  The following are a list of all request options (in dotted notation) that can be set, along with their legal values.
 
 ### Sequencing options
-* `read_length` varies for HiSeq (legal values: 37, 54, 76, 108) and non-HiSeq (legal values: 50, 75, 100) sequencing requests
+* `read_length` varies for non-HiSeq (legal values: 37, 54, 76, 108) and HiSeq (legal values: 50, 75, 100) sequencing requests
 * `fragment_size_required.from` and `fragment_size_required.to`
 
 ### Library creation options
