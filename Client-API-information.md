@@ -10,7 +10,7 @@ The documentation on this page provides information on generally interacting wit
 The following HTTP headers are required to be present in any request sent to the API:
 
 * `Accept` must always be set to `application/json`
-* `Cookie` should contain one `WTSISignOn` cookie set to the appropriate value to identify the current user
+* `Cookie` should contain one `WTSISignOn` or `api_key` cookie set to the appropriate value to identify the current user. This api key is generated on a per user basis.
 
 The following are optional based on circumstance:
 
